@@ -71,12 +71,14 @@ jobs:
           echo "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
           echo "SIGNING_STORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
 
-      - name: Build signed release APK and run unit tests
+      # Unit tests and lint run in the CI workflow on every push to main.
+      - name: Build signed release APK
         env:
           SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
-          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          # The alias is not a secret; keeping it out of secrets stops the logs masking the word.
+          SIGNING_KEY_ALIAS: release
           SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
-        run: ./gradlew assembleRelease testReleaseUnitTest --console=plain
+        run: ./gradlew assembleRelease --console=plain
 
       - name: Remove signing key
         if: ${{ always() }}

@@ -17,6 +17,9 @@ local.properties
 *.keystore
 keystore.properties
 
+# Prebuilt native helpers, fetched by tools/fetch-proot.py
+app/src/main/jniLibs/
+
 # Build outputs outside build directories
 *.apk
 *.aab

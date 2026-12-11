@@ -102,9 +102,24 @@ android {
         // Native helpers are executed from nativeLibraryDir, so they must be extracted on install.
         jniLibs {
             useLegacyPackaging = true
+            // Prebuilt and already stripped; package them byte for byte.
+            keepDebugSymbols += "**/*.so"
         }
     }
 }
+
+// proot and its libraries are not stored in git; tools/fetch-proot.py downloads and prepares them.
+val checkNativeHelpers = tasks.register("checkNativeHelpers") {
+    val helpers = listOf("libproot.so", "libproot-loader.so", "libtalloc.so", "libandroid-shmem.so")
+        .map { layout.projectDirectory.file("src/main/jniLibs/arm64-v8a/$it").asFile }
+    doLast {
+        val absent = helpers.filterNot { it.isFile }.map { it.name }
+        if (absent.isNotEmpty()) {
+            throw GradleException("Missing ${absent.joinToString()}. Run: python3 tools/fetch-proot.py")
+        }
+    }
+}
+tasks.named("preBuild") { dependsOn(checkNativeHelpers) }
 
 dependencies {
     implementation(libs.androidx.core.ktx)

@@ -60,6 +60,9 @@ jobs:
         with:
           cache-read-only: true
 
+      - name: Fetch proot
+        run: python3 tools/fetch-proot.py
+
       - name: Restore signing key
         env:
           SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}

@@ -37,6 +37,17 @@ Each release also has a `.sha256` file with the checksum of the APK.
 
 Each time it is opened, the app checks for a new version and offers to update itself. You can turn this off or check by hand in Settings → Updates. Alpha builds also receive other alpha builds; stable builds only receive stable releases.
 
+## Build
+
+You need JDK 17, the Android SDK and Python 3.
+
+```sh
+python3 tools/fetch-proot.py
+./gradlew assembleDebug
+```
+
+The first command downloads prebuilt [proot](https://github.com/termux/proot) (GPL-2.0), [talloc](https://talloc.samba.org) (LGPL-3.0) and [libandroid-shmem](https://github.com/termux/libandroid-shmem) (BSD) from the [Termux package repository](https://github.com/termux/termux-packages), where their sources and build recipes are available.
+
 ## License
 
 Copyright © 2026 Deskezz-exe

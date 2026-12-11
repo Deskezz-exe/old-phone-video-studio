@@ -1,8 +1,47 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
 }
+
+/** The single source of the app version. A release tag must be `v` followed by exactly this value. */
+val appVersionName = "0.1.0-alpha.1"
+
+/**
+ * Derives a monotonic versionCode from a version name of the form `MAJOR.MINOR.PATCH[-(alpha|beta|rc).N]`:
+ * MAJOR * 10^7 + MINOR * 10^5 + PATCH * 10^3 + stage, where stage is N for alpha.N, 300 + N for beta.N,
+ * 600 + N for rc.N and 999 for a stable release. Must stay in sync with `AppVersion.versionCode`.
+ */
+fun versionCodeOf(name: String): Int {
+    val match = Regex("""(\d+)\.(\d+)\.(\d+)(?:-(alpha|beta|rc)\.(\d+))?""").matchEntire(name)
+        ?: error("Unsupported version name: $name")
+    val (major, minor, patch, stage, number) = match.destructured
+    require(minor.toInt() < 100 && patch.toInt() < 100) { "Minor and patch must be below 100: $name" }
+    val stageCode = when (stage) {
+        "" -> 999
+        else -> {
+            val n = number.toInt()
+            require(n in 1..299) { "Pre-release number must be 1..299: $name" }
+            n + mapOf("alpha" to 0, "beta" to 300, "rc" to 600).getValue(stage)
+        }
+    }
+    return major.toInt() * 10_000_000 + minor.toInt() * 100_000 + patch.toInt() * 1_000 + stageCode
+}
+
+// Release signing comes from environment variables (CI) or from an untracked keystore.properties file
+// in the project root (local builds). Without either, the release APK is built unsigned.
+val keystoreProperties = Properties().apply {
+    providers.fileContents(rootProject.layout.projectDirectory.file("keystore.properties"))
+        .asText.orNull?.let { load(it.reader()) }
+}
+
+fun signingValue(env: String, property: String): String? =
+    providers.environmentVariable(env).orNull?.takeIf { it.isNotBlank() }
+        ?: keystoreProperties.getProperty(property)?.takeIf { it.isNotBlank() }
+
+val releaseStoreFile = signingValue("SIGNING_STORE_FILE", "storeFile")
 
 android {
     namespace = "io.github.deskezz_exe.videostudio"
@@ -16,8 +55,9 @@ android {
         applicationId = "io.github.deskezz_exe.videostudio"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0-alpha.1"
+        versionCode = versionCodeOf(appVersionName)
+        versionName = appVersionName
+        buildConfigField("String", "APP_VERSION", "\"$appVersionName\"")
 
         // The bundled Linux environment and its native helpers exist for arm64 only.
         ndk {
@@ -25,12 +65,26 @@ android {
         }
     }
 
+    signingConfigs {
+        if (releaseStoreFile != null) {
+            create("release") {
+                storeFile = rootProject.file(releaseStoreFile)
+                storePassword = signingValue("SIGNING_STORE_PASSWORD", "storePassword")
+                keyAlias = signingValue("SIGNING_KEY_ALIAS", "keyAlias")
+                keyPassword = signingValue("SIGNING_KEY_PASSWORD", "keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         debug {
+            // Lets a debug build live next to the release one; they are signed with different keys.
+            applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
         }
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.findByName("release")
         }
     }
 
@@ -67,6 +121,9 @@ dependencies {
     implementation(libs.androidx.navigation3.runtime)
     implementation(libs.androidx.navigation3.ui)
     implementation(libs.kotlinx.serialization.core)
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
 

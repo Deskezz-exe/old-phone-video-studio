@@ -21,6 +21,7 @@ keystore.properties
 app/src/main/jniLibs/
 
 # Build outputs outside build directories
+environment/dist/
 *.apk
 *.aab
 

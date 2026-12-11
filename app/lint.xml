@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- arm64-v8a only by design: the bundled Linux environment and native helpers exist for arm64 only. -->
+    <issue id="ChromeOsAbiSupport" severity="ignore" />
+
+    <!-- The status bar icon is reserved for the foreground service notification. -->
+    <issue id="UnusedResources">
+        <ignore regexp="ic_stat_notify" />
+    </issue>
+</lint>

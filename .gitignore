@@ -1,0 +1,29 @@
+# Gradle
+.gradle/
+.kotlin/
+build/
+
+# Android Studio / IntelliJ
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+.navigation/
+
+# Local SDK path and signing configuration
+local.properties
+*.jks
+*.keystore
+keystore.properties
+
+# Build outputs outside build directories
+*.apk
+*.aab
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

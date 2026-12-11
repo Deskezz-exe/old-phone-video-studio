@@ -1,11 +1,14 @@
 package io.github.deskezz_exe.videostudio.ui.settings
 
+import android.text.format.DateUtils
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.Scaffold
@@ -33,10 +36,14 @@ import io.github.deskezz_exe.videostudio.ui.components.StudioTopBar
 import io.github.deskezz_exe.videostudio.ui.devmode.DevModeGate
 import io.github.deskezz_exe.videostudio.ui.devmode.DevModeGate.Feedback
 import io.github.deskezz_exe.videostudio.ui.theme.VideoStudioTheme
+import io.github.deskezz_exe.videostudio.update.UpdateStatus
+import io.github.deskezz_exe.videostudio.update.UpdateUiState
 import kotlinx.coroutines.launch
 
 @Composable
 fun SettingsScreen(
+    updateState: UpdateUiState,
+    onUpdateClick: () -> Unit,
     devModeUnlocked: Boolean,
     onDevModeUnlocked: () -> Unit,
     onOpenDevMode: () -> Unit,
@@ -96,6 +103,19 @@ fun SettingsScreen(
                 Text(stringResource(R.string.settings_source))
             }
 
+            SectionHeader(stringResource(R.string.settings_section_updates))
+            ListItem(
+                supportingContent = { Text(updateSummary(updateState)) },
+                trailingContent = {
+                    if (updateState.status is UpdateStatus.Checking) {
+                        CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
+                    }
+                },
+                modifier = Modifier.clickable(onClick = onUpdateClick),
+            ) {
+                Text(stringResource(R.string.settings_check_updates))
+            }
+
             if (devModeUnlocked) {
                 SectionHeader(stringResource(R.string.settings_section_developer))
                 ListItem(
@@ -112,10 +132,35 @@ fun SettingsScreen(
     }
 }
 
+@Composable
+private fun updateSummary(state: UpdateUiState): String = when (val status = state.status) {
+    UpdateStatus.Idle -> state.lastCheckedAt?.let {
+        val ago = DateUtils.getRelativeTimeSpanString(it, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS)
+        stringResource(R.string.settings_updates_last_checked, ago)
+    } ?: stringResource(R.string.settings_updates_never_checked)
+    UpdateStatus.Checking -> stringResource(R.string.settings_updates_checking)
+    UpdateStatus.UpToDate -> stringResource(R.string.settings_updates_up_to_date)
+    UpdateStatus.CheckFailed -> stringResource(R.string.settings_updates_check_failed)
+    is UpdateStatus.Available -> stringResource(R.string.settings_updates_available, status.update.version.toString())
+    is UpdateStatus.Downloading -> stringResource(
+        R.string.settings_updates_downloading,
+        if (status.total > 0) (status.received * 100 / status.total).toInt() else 0,
+    )
+    is UpdateStatus.Downloaded -> stringResource(R.string.settings_updates_downloaded, status.update.version.toString())
+    is UpdateStatus.DownloadFailed -> stringResource(R.string.settings_updates_download_failed)
+}
+
 @Preview(widthDp = 400, heightDp = 860)
 @Composable
 private fun SettingsPreview() {
     VideoStudioTheme {
-        SettingsScreen(devModeUnlocked = true, onDevModeUnlocked = {}, onOpenDevMode = {}, onBack = {})
+        SettingsScreen(
+            updateState = UpdateUiState(),
+            onUpdateClick = {},
+            devModeUnlocked = true,
+            onDevModeUnlocked = {},
+            onOpenDevMode = {},
+            onBack = {},
+        )
     }
 }

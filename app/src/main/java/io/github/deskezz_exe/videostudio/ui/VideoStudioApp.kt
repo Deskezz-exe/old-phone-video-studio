@@ -5,6 +5,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -16,9 +18,12 @@ import io.github.deskezz_exe.videostudio.ui.install.InstallScreen
 import io.github.deskezz_exe.videostudio.ui.navigation.Route
 import io.github.deskezz_exe.videostudio.ui.onboarding.OnboardingScreen
 import io.github.deskezz_exe.videostudio.ui.settings.SettingsScreen
+import io.github.deskezz_exe.videostudio.ui.update.UpdateDialog
+import io.github.deskezz_exe.videostudio.update.UpdateViewModel
 
 @Composable
-fun VideoStudioApp() {
+fun VideoStudioApp(updates: UpdateViewModel = viewModel()) {
+    val updateState by updates.state.collectAsStateWithLifecycle()
     val backStack = rememberNavBackStack(Route.Onboarding)
     var devModeUnlocked by rememberSaveable { mutableStateOf(false) }
     val goBack: () -> Unit = { backStack.removeLastOrNull() }
@@ -43,6 +48,8 @@ fun VideoStudioApp() {
             }
             entry<Route.Settings> {
                 SettingsScreen(
+                    updateState = updateState,
+                    onUpdateClick = updates::onSettingsClick,
                     devModeUnlocked = devModeUnlocked,
                     onDevModeUnlocked = { devModeUnlocked = true },
                     onOpenDevMode = { backStack.add(Route.DevMode) },
@@ -54,6 +61,15 @@ fun VideoStudioApp() {
             }
         },
     )
+
+    if (updateState.dialogOpen) {
+        UpdateDialog(
+            status = updateState.status,
+            onDownload = updates::download,
+            onCancelDownload = updates::cancelDownload,
+            onDismiss = updates::dismissDialog,
+        )
+    }
 }
 
 private fun MutableList<NavKey>.replaceAllWith(key: NavKey) {

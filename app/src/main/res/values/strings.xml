@@ -39,6 +39,17 @@
     <string name="settings_license_value">GPL-3.0</string>
     <string name="settings_source">Исходный код</string>
     <string name="settings_source_url" translatable="false">https://github.com/Deskezz-exe/old-phone-video-studio</string>
+    <string name="settings_section_updates">Обновления</string>
+    <string name="settings_check_updates">Проверить обновления</string>
+    <string name="settings_updates_never_checked">Ещё не проверялось</string>
+    <string name="settings_updates_last_checked">Последняя проверка: %1$s</string>
+    <string name="settings_updates_checking">Проверяю…</string>
+    <string name="settings_updates_up_to_date">Установлена последняя версия</string>
+    <string name="settings_updates_check_failed">Не удалось проверить. Нажми, чтобы повторить.</string>
+    <string name="settings_updates_available">Доступна версия %1$s — нажми, чтобы обновить</string>
+    <string name="settings_updates_downloading">Загрузка: %1$d %%</string>
+    <string name="settings_updates_downloaded">Версия %1$s загружена и ждёт установки</string>
+    <string name="settings_updates_download_failed">Загрузка не удалась. Нажми, чтобы повторить.</string>
     <string name="settings_section_developer">Для разработчиков</string>
     <string name="settings_dev_mode">Режим разработчика</string>
     <string name="settings_dev_mode_summary">Диагностика и служебные инструменты</string>
@@ -50,6 +61,29 @@
     </plurals>
     <string name="dev_mode_unlocked">Режим разработчика включён</string>
     <string name="dev_mode_already_unlocked">Режим разработчика уже включён</string>
+
+    <!-- Updates -->
+    <string name="update_available_title">Доступна версия %1$s</string>
+    <string name="update_no_notes">Описание изменений не указано.</string>
+    <string name="update_size">Размер: %1$s</string>
+    <string name="update_downloading_title">Загрузка обновления</string>
+    <string name="update_downloading_progress">%1$d %% · %2$s из %3$s</string>
+    <string name="update_ready_title">Обновление готово</string>
+    <string name="update_ready_body">Версия %1$s загружена и проверена. Android попросит подтвердить установку.</string>
+    <string name="update_permission_body">Чтобы установить версию %1$s, разреши этому приложению устанавливать приложения: в настройках включи «Разрешить установку из этого источника», затем вернись сюда.</string>
+    <string name="update_installer_missing">Не удалось открыть установщик Android. Версию %1$s можно скачать со страницы релизов на GitHub.</string>
+    <string name="update_failed_title">Не удалось загрузить обновление</string>
+    <string name="update_failed_network">Проверь подключение к интернету и попробуй ещё раз.</string>
+    <string name="update_failed_checksum">Файл повредился при загрузке: контрольная сумма не совпала. Попробуй ещё раз.</string>
+    <string name="update_failed_package">Загруженный файл не похож на обновление этого приложения, поэтому он не будет установлен.</string>
+    <string name="update_action_update">Обновить</string>
+    <string name="update_action_later">Позже</string>
+    <string name="update_action_hide">Скрыть</string>
+    <string name="update_action_cancel">Отменить</string>
+    <string name="update_action_install">Установить</string>
+    <string name="update_action_open_settings">Открыть настройки</string>
+    <string name="update_action_retry">Повторить</string>
+    <string name="update_action_close">Закрыть</string>
 
     <!-- Developer mode -->
     <string name="dev_title">Режим разработчика</string>

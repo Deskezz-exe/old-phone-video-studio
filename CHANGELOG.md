@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0-alpha.1] - 2026-12-11
+
 ### Added
 
 - README, GPL-3.0 license and branding assets.
@@ -16,3 +18,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (tap the version in settings seven times).
 - Layouts adapt to tablets and landscape orientation.
 - CI: builds a debug APK, runs unit tests and lint on every pull request.
+- In-app updates: the app checks GitHub Releases once a day and from Settings, shows what changed,
+  downloads the new APK, verifies its SHA-256 checksum and hands it to the Android installer.
+  Alpha builds are offered alpha releases too; stable builds only stable ones.
+- Release workflow: a `v*` tag builds a signed APK, publishes it with its `.sha256` checksum and the
+  changelog section as a GitHub release (a pre-release for alpha, beta and rc versions).
+- Debug builds get their own application id, so they can be installed next to a release build.
+
+[Unreleased]: https://github.com/Deskezz-exe/old-phone-video-studio/compare/v0.1.0-alpha.1...HEAD
+[0.1.0-alpha.1]: https://github.com/Deskezz-exe/old-phone-video-studio/releases/tag/v0.1.0-alpha.1

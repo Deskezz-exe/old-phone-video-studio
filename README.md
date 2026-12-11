@@ -9,7 +9,7 @@
   <a href="#русский">Читать на русском</a>
 </p>
 
-> **Status:** early development. There is no usable release yet.
+> **Status:** early development. Test builds (alpha) are published, but the app can't make videos yet.
 
 ## What it is
 
@@ -29,6 +29,14 @@ You don't need a computer or a terminal. The app sets up everything it needs on 
 - Android 8.0 or newer on a 64-bit ARM device (arm64-v8a)
 - Several gigabytes of free storage for the environment
 
+## Install and update
+
+Download the latest `.apk` from [Releases](https://github.com/Deskezz-exe/old-phone-video-studio/releases) and open it on the phone. Android will ask you to allow installing apps from your browser or file manager.
+
+Each release also has a `.sha256` file with the checksum of the APK.
+
+The app checks for a new version once a day and offers to update itself (Settings → Check for updates). Alpha builds also receive other alpha builds; stable builds only receive stable releases.
+
 ## License
 
 Copyright © 2026 Deskezz-exe
@@ -43,7 +51,7 @@ Released under the GNU General Public License v3.0, see [LICENSE](LICENSE). If y
 
 Компьютер и терминал не нужны: всё необходимое приложение ставит на телефон само.
 
-> **Статус:** ранняя разработка, рабочего релиза пока нет.
+> **Статус:** ранняя разработка. Тестовые сборки (alpha) уже выходят, но монтировать видео приложение пока не умеет.
 
 ### Как это работает
 
@@ -56,6 +64,14 @@ Released under the GNU General Public License v3.0, see [LICENSE](LICENSE). If y
 
 - Android 8.0 или новее, 64-битный ARM (arm64-v8a)
 - Несколько гигабайт свободного места под окружение
+
+### Установка и обновления
+
+Скачайте свежий `.apk` со страницы [Releases](https://github.com/Deskezz-exe/old-phone-video-studio/releases) и откройте его на телефоне. Android попросит разрешить установку приложений из браузера или файлового менеджера.
+
+К каждому релизу приложен файл `.sha256` с контрольной суммой APK.
+
+Приложение раз в сутки проверяет, есть ли новая версия, и предлагает обновиться само (Настройки → Проверить обновления). Alpha-сборки получают и другие alpha-сборки, стабильные — только стабильные релизы.
 
 ### Лицензия
 

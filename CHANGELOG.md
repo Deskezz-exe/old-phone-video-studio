@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Debian runs inside the app with proot; no root access and no Termux required.
+- Developer mode can install a minimal Debian system, run commands in it, check that Linux programs
+  work on the device and copy the log.
+
 ## [0.1.0-alpha.3] - 2026-12-12
 
 ### Changed

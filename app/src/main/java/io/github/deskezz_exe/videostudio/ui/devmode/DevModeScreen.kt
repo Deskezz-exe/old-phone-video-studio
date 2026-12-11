@@ -2,6 +2,7 @@ package io.github.deskezz_exe.videostudio.ui.devmode
 
 import android.os.Build
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -19,13 +20,12 @@ import androidx.compose.ui.unit.dp
 import io.github.deskezz_exe.videostudio.R
 import io.github.deskezz_exe.videostudio.ui.components.ReadableColumn
 import io.github.deskezz_exe.videostudio.ui.components.SectionHeader
-import io.github.deskezz_exe.videostudio.ui.components.StubNotice
 import io.github.deskezz_exe.videostudio.ui.components.StudioTopBar
 import io.github.deskezz_exe.videostudio.ui.theme.VideoStudioTheme
 import kotlin.math.roundToInt
 
 @Composable
-fun DevModeScreen(onBack: () -> Unit) {
+fun DevModeScreen(linux: LinuxConsoleState, linuxActions: LinuxConsoleActions, onBack: () -> Unit) {
     val windowSize = LocalWindowInfo.current.containerSize
     val (widthDp, heightDp) = with(LocalDensity.current) {
         windowSize.width.toDp().value.roundToInt() to windowSize.height.toDp().value.roundToInt()
@@ -37,6 +37,7 @@ fun DevModeScreen(onBack: () -> Unit) {
         ReadableColumn(
             modifier = Modifier
                 .padding(padding)
+                .imePadding()
                 .verticalScroll(rememberScrollState())
                 .padding(bottom = 24.dp),
         ) {
@@ -46,7 +47,13 @@ fun DevModeScreen(onBack: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
-            StubNotice(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+
+            SectionHeader(stringResource(R.string.dev_section_linux))
+            LinuxConsole(
+                state = linux,
+                actions = linuxActions,
+                modifier = Modifier.padding(horizontal = 16.dp),
+            )
 
             SectionHeader(stringResource(R.string.dev_section_device))
             InfoRow(R.string.dev_device_model, "${Build.MANUFACTURER} ${Build.MODEL}")
@@ -70,5 +77,5 @@ private fun InfoRow(@StringRes label: Int, value: String) {
 @Preview(widthDp = 400, heightDp = 860)
 @Composable
 private fun DevModePreview() {
-    VideoStudioTheme { DevModeScreen(onBack = {}) }
+    VideoStudioTheme { DevModeScreen(LinuxConsoleState(installed = true), LinuxConsoleActions(), onBack = {}) }
 }

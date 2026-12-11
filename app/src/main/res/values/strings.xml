@@ -90,7 +90,23 @@
 
     <!-- Developer mode -->
     <string name="dev_title">Режим разработчика</string>
-    <string name="dev_description">Здесь появятся терминал Linux-окружения, логи агента и диагностика.</string>
+    <string name="dev_description">Служебные инструменты: запуск команд в Linux-окружении и диагностика.</string>
+    <string name="dev_section_linux">Linux</string>
+    <string name="dev_linux_not_installed">Debian не установлен. Загрузка около 30 МБ, после распаковки — около 110 МБ.</string>
+    <string name="dev_linux_installed">Debian установлен</string>
+    <string name="dev_linux_busy">Выполняется…</string>
+    <string name="dev_linux_downloading">Загрузка: %1$s из %2$s</string>
+    <string name="dev_linux_unpacking">Распаковка: %1$d из %2$d</string>
+    <string name="dev_linux_install">Установить Debian</string>
+    <string name="dev_linux_remove">Удалить</string>
+    <string name="dev_linux_diagnose">Диагностика</string>
+    <string name="dev_linux_stop">Остановить</string>
+    <string name="dev_linux_command">Команда внутри Debian</string>
+    <string name="dev_linux_run">Выполнить</string>
+    <string name="dev_linux_log">Лог</string>
+    <string name="dev_linux_log_empty">Здесь появится вывод команд.</string>
+    <string name="dev_linux_copy_log">Скопировать лог</string>
+    <string name="dev_linux_clear_log">Очистить</string>
     <string name="dev_section_device">Устройство</string>
     <string name="dev_device_model">Модель</string>
     <string name="dev_android_version">Android</string>

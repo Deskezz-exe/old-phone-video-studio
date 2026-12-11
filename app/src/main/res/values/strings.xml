@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Old Phone Video Studio</string>
+
+    <!-- Common -->
+    <string name="action_back">Назад</string>
+    <string name="action_continue">Продолжить</string>
+    <string name="stub_notice">Этот экран — заготовка. Функция появится в следующих версиях.</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_tagline">Монтаж рилсов прямо на телефоне</string>
+    <string name="onboarding_point_chat">Пишешь в чат, какой ролик нужен, — агент собирает видео сам.</string>
+    <string name="onboarding_point_local">Linux-окружение с FFmpeg и Chromium работает внутри приложения, без компьютера.</string>
+    <string name="onboarding_point_gallery">Готовый MP4 сохраняется в галерею.</string>
+    <string name="onboarding_start">Начать</string>
+
+    <!-- Install -->
+    <string name="install_title">Установка окружения</string>
+    <string name="install_description">Приложение один раз скачает и распакует Linux-окружение с инструментами для монтажа. Понадобится стабильный интернет и свободное место.</string>
+    <string name="install_step_download">Скачивание</string>
+    <string name="install_step_verify">Проверка целостности</string>
+    <string name="install_step_unpack">Распаковка</string>
+    <string name="install_step_test_render">Тестовый рендер</string>
+    <string name="install_step_pending">ожидает</string>
+
+    <!-- Chat -->
+    <string name="chat_title">Чат</string>
+    <string name="chat_empty_title">Опиши ролик, который хочешь получить</string>
+    <string name="chat_empty_body">Здесь будет переписка с агентом: он задаст уточняющие вопросы, смонтирует видео и сохранит его в галерею.</string>
+    <string name="chat_input_placeholder">Агент пока не подключён</string>
+    <string name="chat_send">Отправить</string>
+    <string name="chat_open_settings">Настройки</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_section_about">О приложении</string>
+    <string name="settings_version">Версия</string>
+    <string name="settings_license">Лицензия</string>
+    <string name="settings_license_value">GPL-3.0</string>
+    <string name="settings_source">Исходный код</string>
+    <string name="settings_source_url" translatable="false">https://github.com/Deskezz-exe/old-phone-video-studio</string>
+    <string name="settings_section_developer">Для разработчиков</string>
+    <string name="settings_dev_mode">Режим разработчика</string>
+    <string name="settings_dev_mode_summary">Диагностика и служебные инструменты</string>
+    <plurals name="dev_mode_steps_left">
+        <item quantity="one">Осталось %d нажатие до режима разработчика</item>
+        <item quantity="few">Осталось %d нажатия до режима разработчика</item>
+        <item quantity="many">Осталось %d нажатий до режима разработчика</item>
+        <item quantity="other">Осталось %d нажатия до режима разработчика</item>
+    </plurals>
+    <string name="dev_mode_unlocked">Режим разработчика включён</string>
+    <string name="dev_mode_already_unlocked">Режим разработчика уже включён</string>
+
+    <!-- Developer mode -->
+    <string name="dev_title">Режим разработчика</string>
+    <string name="dev_description">Здесь появятся терминал Linux-окружения, логи агента и диагностика.</string>
+    <string name="dev_section_device">Устройство</string>
+    <string name="dev_device_model">Модель</string>
+    <string name="dev_android_version">Android</string>
+    <string name="dev_abi">ABI</string>
+    <string name="dev_window">Окно</string>
+    <string name="dev_window_value">%1$d × %2$d dp</string>
+    <string name="dev_android_value">%1$s (API %2$d)</string>
+</resources>

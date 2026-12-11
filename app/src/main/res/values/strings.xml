@@ -41,6 +41,8 @@
     <string name="settings_source_url" translatable="false">https://github.com/Deskezz-exe/old-phone-video-studio</string>
     <string name="settings_section_updates">Обновления</string>
     <string name="settings_check_updates">Проверить обновления</string>
+    <string name="settings_auto_check">Проверять автоматически</string>
+    <string name="settings_auto_check_summary">Искать новую версию при каждом запуске приложения</string>
     <string name="settings_updates_never_checked">Ещё не проверялось</string>
     <string name="settings_updates_last_checked">Последняя проверка: %1$s</string>
     <string name="settings_updates_checking">Проверяю…</string>

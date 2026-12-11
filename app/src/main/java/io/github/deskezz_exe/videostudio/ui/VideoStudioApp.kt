@@ -50,6 +50,7 @@ fun VideoStudioApp(updates: UpdateViewModel = viewModel()) {
                 SettingsScreen(
                     updateState = updateState,
                     onUpdateClick = updates::onSettingsClick,
+                    onAutoCheckChange = updates::setAutoCheck,
                     devModeUnlocked = devModeUnlocked,
                     onDevModeUnlocked = { devModeUnlocked = true },
                     onOpenDevMode = { backStack.add(Route.DevMode) },

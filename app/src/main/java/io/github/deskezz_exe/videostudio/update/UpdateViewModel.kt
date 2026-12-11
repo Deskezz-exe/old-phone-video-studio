@@ -36,10 +36,12 @@ data class UpdateUiState(
     val status: UpdateStatus = UpdateStatus.Idle,
     val dialogOpen: Boolean = false,
     val lastCheckedAt: Long? = null,
+    val autoCheck: Boolean = true,
 )
 
 /**
- * Checks GitHub Releases for a newer version (on its own at most once a day, or when asked), downloads the
+ * Checks GitHub Releases for a newer version (once each time the app is opened, unless the user turned
+ * that off, and whenever asked), downloads the
  * APK, verifies its SHA-256 and package, and leaves it ready for the system installer.
  */
 class UpdateViewModel(application: Application) : AndroidViewModel(application) {
@@ -50,7 +52,10 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
     private var downloadJob: Job? = null
 
     private val _state = MutableStateFlow(
-        UpdateUiState(lastCheckedAt = prefs.getLong(KEY_LAST_CHECK, 0L).takeIf { it > 0 }),
+        UpdateUiState(
+            lastCheckedAt = prefs.getLong(KEY_LAST_CHECK, 0L).takeIf { it > 0 },
+            autoCheck = prefs.getBoolean(KEY_AUTO_CHECK, true),
+        ),
     )
     val state: StateFlow<UpdateUiState> = _state.asStateFlow()
 
@@ -58,9 +63,9 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch {
             // An APK left from an earlier session is either installed already or no longer wanted.
             withContext(Dispatchers.IO) { updatesDir.deleteRecursively() }
+            // The model lives as long as the screen, so this runs once each time the app is opened.
             // Debug builds are signed with another key and cannot install release APKs over themselves.
-            val due = UpdateSchedule.isCheckDue(_state.value.lastCheckedAt, System.currentTimeMillis())
-            if (!BuildConfig.DEBUG && due) check(manual = false)
+            if (!BuildConfig.DEBUG && _state.value.autoCheck) check(manual = false)
         }
     }
 
@@ -101,6 +106,11 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
             UpdateStatus.Idle, UpdateStatus.UpToDate, UpdateStatus.CheckFailed -> check(manual = true)
             UpdateStatus.Checking -> Unit
         }
+    }
+
+    fun setAutoCheck(enabled: Boolean) {
+        prefs.edit { putBoolean(KEY_AUTO_CHECK, enabled) }
+        _state.update { it.copy(autoCheck = enabled) }
     }
 
     fun dismissDialog() = _state.update { it.copy(dialogOpen = false) }
@@ -170,6 +180,7 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
         const val TAG = "Updates"
         const val PREFS_NAME = "updates"
         const val KEY_LAST_CHECK = "last_check_at"
+        const val KEY_AUTO_CHECK = "auto_check"
         const val UPDATES_DIR = "updates"
 
         /** Release builds use the bare application id; debug builds add a suffix to it. */

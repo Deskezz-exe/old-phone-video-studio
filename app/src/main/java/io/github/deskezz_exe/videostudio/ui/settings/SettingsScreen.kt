@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
@@ -12,6 +13,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -26,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.github.deskezz_exe.videostudio.BuildConfig
@@ -44,6 +47,7 @@ import kotlinx.coroutines.launch
 fun SettingsScreen(
     updateState: UpdateUiState,
     onUpdateClick: () -> Unit,
+    onAutoCheckChange: (Boolean) -> Unit,
     devModeUnlocked: Boolean,
     onDevModeUnlocked: () -> Unit,
     onOpenDevMode: () -> Unit,
@@ -115,6 +119,19 @@ fun SettingsScreen(
             ) {
                 Text(stringResource(R.string.settings_check_updates))
             }
+            ListItem(
+                supportingContent = { Text(stringResource(R.string.settings_auto_check_summary)) },
+                trailingContent = {
+                    Switch(checked = updateState.autoCheck, onCheckedChange = null)
+                },
+                modifier = Modifier.toggleable(
+                    value = updateState.autoCheck,
+                    role = Role.Switch,
+                    onValueChange = onAutoCheckChange,
+                ),
+            ) {
+                Text(stringResource(R.string.settings_auto_check))
+            }
 
             if (devModeUnlocked) {
                 SectionHeader(stringResource(R.string.settings_section_developer))
@@ -157,6 +174,7 @@ private fun SettingsPreview() {
         SettingsScreen(
             updateState = UpdateUiState(),
             onUpdateClick = {},
+            onAutoCheckChange = {},
             devModeUnlocked = true,
             onDevModeUnlocked = {},
             onOpenDevMode = {},

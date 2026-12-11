@@ -35,7 +35,7 @@ Download the latest `.apk` from [Releases](https://github.com/Deskezz-exe/old-ph
 
 Each release also has a `.sha256` file with the checksum of the APK.
 
-The app checks for a new version once a day and offers to update itself (Settings → Check for updates). Alpha builds also receive other alpha builds; stable builds only receive stable releases.
+Each time it is opened, the app checks for a new version and offers to update itself. You can turn this off or check by hand in Settings → Updates. Alpha builds also receive other alpha builds; stable builds only receive stable releases.
 
 ## License
 
@@ -71,7 +71,7 @@ Released under the GNU General Public License v3.0, see [LICENSE](LICENSE). If y
 
 К каждому релизу приложен файл `.sha256` с контрольной суммой APK.
 
-Приложение раз в сутки проверяет, есть ли новая версия, и предлагает обновиться само (Настройки → Проверить обновления). Alpha-сборки получают и другие alpha-сборки, стабильные — только стабильные релизы.
+При каждом запуске приложение проверяет, есть ли новая версия, и предлагает обновиться само. Автопроверку можно выключить или проверить вручную: Настройки → Обновления. Alpha-сборки получают и другие alpha-сборки, стабильные — только стабильные релизы.
 
 ### Лицензия
 

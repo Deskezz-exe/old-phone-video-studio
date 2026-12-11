@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0-alpha.3] - 2026-12-12
+
+### Changed
+
+- The app checks for updates each time it is opened instead of once a day.
+
+### Added
+
+- A switch in Settings to turn automatic update checks off.
+
 ## [0.1.0-alpha.2] - 2026-12-12
 
 ### Added
@@ -31,6 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   changelog section as a GitHub release (a pre-release for alpha, beta and rc versions).
 - Debug builds get their own application id, so they can be installed next to a release build.
 
-[Unreleased]: https://github.com/Deskezz-exe/old-phone-video-studio/compare/v0.1.0-alpha.2...HEAD
+[Unreleased]: https://github.com/Deskezz-exe/old-phone-video-studio/compare/v0.1.0-alpha.3...HEAD
+[0.1.0-alpha.3]: https://github.com/Deskezz-exe/old-phone-video-studio/compare/v0.1.0-alpha.2...v0.1.0-alpha.3
 [0.1.0-alpha.2]: https://github.com/Deskezz-exe/old-phone-video-studio/compare/v0.1.0-alpha.1...v0.1.0-alpha.2
 [0.1.0-alpha.1]: https://github.com/Deskezz-exe/old-phone-video-studio/releases/tag/v0.1.0-alpha.1

@@ -28,13 +28,18 @@ RUN curl -fsSL --retry 5 -o /tmp/node.tar.xz \
 COPY studio.sh /etc/profile.d/studio.sh
 ENV BASH_ENV=/etc/profile.d/studio.sh
 
+# HyperFrames recognises the browser that can hand over frames quickly by this name.
+RUN ln -s chromium-headless-shell /usr/lib/chromium/chrome-headless-shell
+
+# Only the native opencode program: the @opencode/cli package would bring three copies of it.
 RUN npm install -g --no-audit --no-fund \
-      "@opencode/cli@${OPENCODE_VERSION}" "hyperframes@${HYPERFRAMES_VERSION}" \
+      "@opencode/cli-linux-arm64@${OPENCODE_VERSION}" "hyperframes@${HYPERFRAMES_VERSION}" \
+ && ln -s ../lib/node_modules/@opencode/cli-linux-arm64/bin/opencode /usr/local/bin/opencode \
  && npm cache clean --force \
  && rm -rf /root/.npm /tmp/*
 
-# What the agent needs to know to make videos.
+# What the agent needs to know to make videos. It reads ~/.agents/skills; the copy for another agent goes.
 RUN hyperframes skills update hyperframes hyperframes-cli hyperframes-registry media-use \
- && rm -rf /root/.npm /root/.cache /tmp/*
+ && rm -rf /root/.npm /root/.cache /root/.claude /tmp/*
 
 RUN fc-cache -f

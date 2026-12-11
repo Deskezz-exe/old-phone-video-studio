@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0-alpha.2] - 2026-12-12
+
+### Added
+
+- The update dialog links to the release page on GitHub.
+
 ## [0.1.0-alpha.1] - 2026-12-11
 
 ### Added
@@ -25,5 +31,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   changelog section as a GitHub release (a pre-release for alpha, beta and rc versions).
 - Debug builds get their own application id, so they can be installed next to a release build.
 
-[Unreleased]: https://github.com/Deskezz-exe/old-phone-video-studio/compare/v0.1.0-alpha.1...HEAD
+[Unreleased]: https://github.com/Deskezz-exe/old-phone-video-studio/compare/v0.1.0-alpha.2...HEAD
+[0.1.0-alpha.2]: https://github.com/Deskezz-exe/old-phone-video-studio/compare/v0.1.0-alpha.1...v0.1.0-alpha.2
 [0.1.0-alpha.1]: https://github.com/Deskezz-exe/old-phone-video-studio/releases/tag/v0.1.0-alpha.1

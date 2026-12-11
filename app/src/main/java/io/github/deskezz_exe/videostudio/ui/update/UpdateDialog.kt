@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.text.format.Formatter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.rememberScrollState
@@ -20,6 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -37,6 +39,7 @@ fun UpdateDialog(
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
     when (status) {
         is UpdateStatus.Available -> AlertDialog(
             onDismissRequest = onDismiss,
@@ -61,7 +64,16 @@ fun UpdateDialog(
                 }
             },
             confirmButton = { TextButton(onClick = onDownload) { Text(stringResource(R.string.update_action_update)) } },
-            dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.update_action_later)) } },
+            dismissButton = {
+                Row {
+                    if (status.update.pageUrl.isNotBlank()) {
+                        TextButton(onClick = { uriHandler.openUri(status.update.pageUrl) }) {
+                            Text(stringResource(R.string.update_action_open_release))
+                        }
+                    }
+                    TextButton(onClick = onDismiss) { Text(stringResource(R.string.update_action_later)) }
+                }
+            },
         )
 
         is UpdateStatus.Downloading -> AlertDialog(

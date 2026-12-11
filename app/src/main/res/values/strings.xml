@@ -78,6 +78,7 @@
     <string name="update_failed_package">Загруженный файл не похож на обновление этого приложения, поэтому он не будет установлен.</string>
     <string name="update_action_update">Обновить</string>
     <string name="update_action_later">Позже</string>
+    <string name="update_action_open_release">На GitHub</string>
     <string name="update_action_hide">Скрыть</string>
     <string name="update_action_cancel">Отменить</string>
     <string name="update_action_install">Установить</string>

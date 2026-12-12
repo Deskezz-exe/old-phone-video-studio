@@ -10,8 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Debian runs inside the app with proot; no root access and no Termux required.
-- Developer mode can install a minimal Debian system, run commands in it, check that Linux programs
-  work on the device and copy the log.
+- One-tap installation of the video tools (Node.js, Chromium, FFmpeg, opencode and HyperFrames): checks
+  the device first, goes on in the background and continues after a lost connection or a restart.
+- Developer mode can run commands in Debian, check that Linux programs work on the device, time a test
+  render and copy the log.
 
 ## [0.1.0-alpha.3] - 2026-12-12
 

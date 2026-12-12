@@ -32,7 +32,7 @@ class Diagnostics(
             logSystemMessages()
             return false
         }
-        if (!environment.isInstalled) {
+        if (environment.installedVersion == null) {
             log("Debian is not installed, skipping the rest")
             return false
         }

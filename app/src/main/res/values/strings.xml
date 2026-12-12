@@ -4,7 +4,6 @@
 
     <!-- Common -->
     <string name="action_back">Назад</string>
-    <string name="action_continue">Продолжить</string>
     <string name="stub_notice">Этот экран — заготовка. Функция появится в следующих версиях.</string>
 
     <!-- Onboarding -->
@@ -15,13 +14,50 @@
     <string name="onboarding_start">Начать</string>
 
     <!-- Install -->
-    <string name="install_title">Установка окружения</string>
-    <string name="install_description">Приложение один раз скачает и распакует Linux-окружение с инструментами для монтажа. Понадобится стабильный интернет и свободное место.</string>
+    <string name="install_title">Установка инструментов</string>
+    <string name="install_description">Приложение один раз скачает инструменты для монтажа (%1$s). Лучше подключиться к Wi-Fi.</string>
+    <string name="install_section_device">Устройство</string>
+    <string name="install_device_processor">Процессор</string>
+    <string name="install_device_processor_ok">64-битный ARM</string>
+    <string name="install_device_processor_bad">Нужен 64-битный ARM. На этом устройстве инструменты не запустятся.</string>
+    <string name="install_device_memory">Оперативная память</string>
+    <string name="install_device_memory_bad">%1$s — нужно хотя бы 4 ГБ, иначе видео не соберётся.</string>
+    <string name="install_device_space">Свободное место</string>
+    <string name="install_device_space_bad">%1$s из нужных %2$s. Удали лишнее и вернись сюда.</string>
+    <string name="install_section_permissions">Чтобы установка не прервалась</string>
+    <string name="install_permission_notifications">Уведомления</string>
+    <string name="install_permission_notifications_why">Показывают ход установки и готовность видео</string>
+    <string name="install_permission_battery">Работа в фоне</string>
+    <string name="install_permission_battery_why">Система не остановит установку и рендер при выключенном экране</string>
+    <string name="install_permission_allow">Разрешить</string>
+    <string name="install_start">Установить</string>
+    <string name="install_resume">Продолжить установку</string>
+    <string name="install_pause">Остановить</string>
+    <string name="install_retry">Повторить</string>
+    <string name="install_open_chat">Перейти в чат</string>
+    <string name="install_resume_note">Уже скачано %1$s, начнём с этого места.</string>
+    <string name="install_keep_open">Не закрывайте приложение</string>
+    <string name="install_keep_open_why">Свернуть его или выключить экран можно.</string>
+    <string name="install_percent">%1$d %%</string>
+    <string name="install_download_amount">%1$s из %2$s</string>
+    <string name="install_download_speed">%1$s/с</string>
+    <string name="install_time_left_minutes">осталось около %1$d мин</string>
+    <string name="install_time_left_seconds">осталось меньше минуты</string>
+    <string name="install_waiting_for_network">Нет связи. Продолжу, когда интернет появится.</string>
     <string name="install_step_download">Скачивание</string>
-    <string name="install_step_verify">Проверка целостности</string>
+    <string name="install_step_verify">Проверка файла</string>
     <string name="install_step_unpack">Распаковка</string>
-    <string name="install_step_test_render">Тестовый рендер</string>
-    <string name="install_step_pending">ожидает</string>
+    <string name="install_step_check">Проверка инструментов</string>
+    <string name="install_done_title">Всё готово к монтажу</string>
+    <string name="install_failed_title">Установка не удалась</string>
+    <string name="install_failed_space">Закончилось место на устройстве. Освободи его и нажми «Повторить»: скачанное сохранилось.</string>
+    <string name="install_failed_corrupt">Файл скачался с ошибкой. Нажми «Повторить», приложение скачает его заново.</string>
+    <string name="install_failed_unavailable">Сервер не отдал файл. Попробуй позже или проверь, нет ли обновления приложения.</string>
+    <string name="install_failed_tools">Инструменты установились, но не запускаются на этом устройстве. Скопируй подробности и пришли их разработчику.</string>
+    <string name="install_failed_unknown">Что-то пошло не так. Нажми «Повторить». Если не поможет, скопируй подробности и пришли их разработчику.</string>
+    <string name="install_copy_details">Скопировать подробности</string>
+    <string name="install_channel">Установка</string>
+    <string name="install_notification_title">Установка инструментов</string>
 
     <!-- Chat -->
     <string name="chat_title">Чат</string>
@@ -92,12 +128,11 @@
     <string name="dev_title">Режим разработчика</string>
     <string name="dev_description">Служебные инструменты: запуск команд в Linux-окружении и диагностика.</string>
     <string name="dev_section_linux">Linux</string>
-    <string name="dev_linux_not_installed">Debian не установлен. Загрузка около 30 МБ, после распаковки — около 110 МБ.</string>
+    <string name="dev_linux_not_installed">Debian не установлен. Он ставится на экране установки.</string>
     <string name="dev_linux_installed">Debian установлен</string>
     <string name="dev_linux_busy">Выполняется…</string>
-    <string name="dev_linux_downloading">Загрузка: %1$s из %2$s</string>
-    <string name="dev_linux_unpacking">Распаковка: %1$d из %2$d</string>
-    <string name="dev_linux_install">Установить Debian</string>
+    <string name="dev_linux_install">Открыть установку</string>
+    <string name="dev_linux_test_render">Пробный рендер</string>
     <string name="dev_linux_remove">Удалить</string>
     <string name="dev_linux_diagnose">Диагностика</string>
     <string name="dev_linux_stop">Остановить</string>

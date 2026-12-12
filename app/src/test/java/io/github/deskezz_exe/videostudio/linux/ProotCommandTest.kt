@@ -6,7 +6,7 @@ import org.junit.Test
 import java.io.File
 
 class ProotCommandTest {
-    private val paths = LinuxPaths(File("/app/lib"), File("/data/linux"), File("/cache/linux"))
+    private val paths = LinuxPaths(File("/app/lib"), File("/data/linux"))
 
     @Test
     fun `runs the script with bash in a clean environment`() {

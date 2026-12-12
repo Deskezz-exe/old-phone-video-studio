@@ -5,11 +5,9 @@ import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.deskezz_exe.videostudio.BuildConfig
+import io.github.deskezz_exe.videostudio.StudioApplication
 import io.github.deskezz_exe.videostudio.linux.Diagnostics
-import io.github.deskezz_exe.videostudio.linux.InstallProgress
-import io.github.deskezz_exe.videostudio.linux.LinuxEnvironment
-import io.github.deskezz_exe.videostudio.linux.LinuxPaths
-import io.github.deskezz_exe.videostudio.linux.RootfsImage
+import io.github.deskezz_exe.videostudio.linux.RenderTest
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -22,39 +20,25 @@ import kotlinx.coroutines.launch
 data class LinuxConsoleState(
     val installed: Boolean = false,
     val task: Task? = null,
-    val progress: InstallProgress? = null,
     val log: List<String> = emptyList(),
 ) {
-    enum class Task { Install, Remove, Diagnostics, Command }
+    enum class Task { Remove, Diagnostics, RenderTest, Command }
 }
 
-/** Installs the Debian system and runs commands in it, one task at a time, for developer mode. */
+/** Runs commands in the Debian system, one task at a time, for developer mode. */
 class LinuxConsoleViewModel(application: Application) : AndroidViewModel(application) {
-    private val paths = LinuxPaths.of(application)
-    private val environment = LinuxEnvironment(paths)
+    private val studio = application as StudioApplication
+    private val paths = studio.linuxPaths
+    private val environment = studio.linux
     private val log = LogBuffer(MAX_LOG_LINES)
     private var job: Job? = null
 
-    private val _state = MutableStateFlow(LinuxConsoleState(installed = environment.isInstalled))
+    private val _state = MutableStateFlow(LinuxConsoleState(installed = environment.installedVersion != null))
     val state: StateFlow<LinuxConsoleState> = _state.asStateFlow()
-
-    fun install() = start(LinuxConsoleState.Task.Install) {
-        val image = RootfsImage.DebianSlim
-        log.add("Installing ${image.name}")
-        var lastShown = 0L
-        environment.install(image) { progress ->
-            // Thousands of updates arrive per second; the screen needs only a few.
-            val now = System.nanoTime()
-            if (now - lastShown > PROGRESS_INTERVAL_NS) {
-                lastShown = now
-                _state.update { it.copy(progress = progress) }
-            }
-        }
-        log.add("Installed")
-    }
 
     fun remove() = start(LinuxConsoleState.Task.Remove) {
         environment.remove()
+        studio.installer.refresh()
         log.add("Removed")
     }
 
@@ -63,6 +47,14 @@ class LinuxConsoleViewModel(application: Application) : AndroidViewModel(applica
         val works = Diagnostics(environment, paths, log::add).run()
         log.add(if (works) "RESULT: Debian works" else "RESULT: Debian does not work yet")
     }
+
+    fun renderTest() = start(LinuxConsoleState.Task.RenderTest) {
+        val works = RenderTest(environment, log::add).run()
+        log.add(if (works) "RESULT: rendering works" else "RESULT: rendering does not work yet")
+    }
+
+    /** The environment may have been installed on another screen meanwhile. */
+    fun refresh() = _state.update { it.copy(installed = environment.installedVersion != null) }
 
     fun run(command: String) {
         if (command.isBlank()) return
@@ -84,7 +76,7 @@ class LinuxConsoleViewModel(application: Application) : AndroidViewModel(applica
 
     private fun start(task: LinuxConsoleState.Task, block: suspend () -> Unit) {
         if (_state.value.task != null) return
-        _state.update { it.copy(task = task, progress = null) }
+        _state.update { it.copy(task = task) }
         job = viewModelScope.launch {
             // Programs can print faster than the screen can draw, so the log is shown in batches.
             val refresher = launch {
@@ -105,9 +97,8 @@ class LinuxConsoleViewModel(application: Application) : AndroidViewModel(applica
                 refresher.cancel()
                 _state.update {
                     it.copy(
-                        installed = environment.isInstalled,
+                        installed = environment.installedVersion != null,
                         task = null,
-                        progress = null,
                         log = log.snapshot(),
                     )
                 }
@@ -121,6 +112,5 @@ class LinuxConsoleViewModel(application: Application) : AndroidViewModel(applica
         const val TAG = "LinuxConsole"
         const val MAX_LOG_LINES = 2_000
         const val LOG_INTERVAL_MS = 150L
-        const val PROGRESS_INTERVAL_NS = 100_000_000L
     }
 }

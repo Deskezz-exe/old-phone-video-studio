@@ -11,7 +11,10 @@ data class CommandSpec(val args: List<String>, val environment: Map<String, Stri
  * Android 10+ refuses to execute files from writable app storage, so proot and its loader are started
  * from the native library directory. The loader then maps guest programs into memory itself.
  */
-class ProotCommand(private val paths: LinuxPaths) {
+class ProotCommand(
+    private val paths: LinuxPaths,
+    private val procFiles: ProcFiles = ProcFiles(paths.proc, Runtime.getRuntime().availableProcessors()),
+) {
 
     /** Runs [script] with bash as the (emulated) root user inside Debian. */
     fun shell(script: String, extraEnvironment: Map<String, String> = emptyMap()): CommandSpec {
@@ -27,6 +30,7 @@ class ProotCommand(private val paths: LinuxPaths) {
             add("--rootfs=${paths.rootfs.path}")
             add("--cwd=/root")
             BINDINGS.forEach { add("--bind=$it") }
+            procFiles.bindings().forEach { add("--bind=$it") }
             add("--bind=${File(paths.rootfs, "tmp").path}:/dev/shm")
             // Start from an empty environment: Android's variables make no sense to the guest.
             add("/usr/bin/env")
@@ -68,6 +72,8 @@ class ProotCommand(private val paths: LinuxPaths) {
             "LANG" to "C.UTF-8",
             "TERM" to "dumb",
             "TMPDIR" to "/tmp",
+            // Variables of the video tools; they come with the environment.
+            "BASH_ENV" to "/etc/profile.d/studio.sh",
         )
     }
 }

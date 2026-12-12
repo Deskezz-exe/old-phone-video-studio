@@ -4,7 +4,7 @@ import android.content.Context
 import java.io.File
 
 /** Where the Linux environment and the binaries that run it live. */
-class LinuxPaths(val nativeLibraryDir: File, val home: File, val downloads: File) {
+class LinuxPaths(val nativeLibraryDir: File, val home: File) {
     val proot = File(nativeLibraryDir, "libproot.so")
     val loader = File(nativeLibraryDir, "libproot-loader.so")
 
@@ -15,11 +15,16 @@ class LinuxPaths(val nativeLibraryDir: File, val home: File, val downloads: File
     /** Scratch space of proot itself, outside the guest. */
     val prootTmp = File(home, "tmp")
 
+    /** Not the cache directory: Android may empty that one halfway through a long download. */
+    val downloads = File(home, "downloads")
+
+    /** See [ProcFiles]. */
+    val proc = File(home, "proc")
+
     companion object {
         fun of(context: Context) = LinuxPaths(
             nativeLibraryDir = File(context.applicationInfo.nativeLibraryDir),
             home = File(context.filesDir, "linux"),
-            downloads = File(context.cacheDir, "linux"),
         )
     }
 }

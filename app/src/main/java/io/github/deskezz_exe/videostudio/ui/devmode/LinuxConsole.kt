@@ -2,7 +2,6 @@ package io.github.deskezz_exe.videostudio.ui.devmode
 
 import android.content.ClipData
 import android.content.ClipboardManager
-import android.text.format.Formatter
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -42,13 +41,13 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import io.github.deskezz_exe.videostudio.R
-import io.github.deskezz_exe.videostudio.linux.InstallProgress
 
 /** What the Linux section of developer mode can ask for. */
 data class LinuxConsoleActions(
     val install: () -> Unit = {},
     val remove: () -> Unit = {},
     val diagnose: () -> Unit = {},
+    val renderTest: () -> Unit = {},
     val run: (String) -> Unit = {},
     val stop: () -> Unit = {},
     val clearLog: () -> Unit = {},
@@ -59,13 +58,16 @@ data class LinuxConsoleActions(
 fun LinuxConsole(state: LinuxConsoleState, actions: LinuxConsoleActions, modifier: Modifier = Modifier) {
     val idle = state.task == null
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(text = statusText(state), style = MaterialTheme.typography.bodyLarge)
-        Progress(state)
+        Text(text = stringResource(statusText(state)), style = MaterialTheme.typography.bodyLarge)
+        if (!idle) LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
 
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (state.installed) {
                 Button(onClick = actions.diagnose, enabled = idle) {
                     Text(stringResource(R.string.dev_linux_diagnose))
+                }
+                Button(onClick = actions.renderTest, enabled = idle) {
+                    Text(stringResource(R.string.dev_linux_test_render))
                 }
                 OutlinedButton(onClick = actions.remove, enabled = idle) {
                     Text(stringResource(R.string.dev_linux_remove))
@@ -89,41 +91,10 @@ fun LinuxConsole(state: LinuxConsoleState, actions: LinuxConsoleActions, modifie
     }
 }
 
-@Composable
-private fun statusText(state: LinuxConsoleState): String {
-    val context = LocalContext.current
-    return when (val progress = state.progress) {
-        is InstallProgress.Downloading -> stringResource(
-            R.string.dev_linux_downloading,
-            Formatter.formatShortFileSize(context, progress.received),
-            if (progress.total > 0) Formatter.formatShortFileSize(context, progress.total) else "?",
-        )
-        is InstallProgress.Unpacking ->
-            stringResource(R.string.dev_linux_unpacking, progress.done, progress.total)
-        null -> stringResource(
-            when {
-                state.task != null -> R.string.dev_linux_busy
-                state.installed -> R.string.dev_linux_installed
-                else -> R.string.dev_linux_not_installed
-            },
-        )
-    }
-}
-
-@Composable
-private fun Progress(state: LinuxConsoleState) {
-    if (state.task == null) return
-    val fraction = when (val progress = state.progress) {
-        is InstallProgress.Downloading ->
-            if (progress.total > 0) progress.received.toFloat() / progress.total else null
-        is InstallProgress.Unpacking -> progress.done.toFloat() / progress.total
-        null -> null
-    }
-    if (fraction != null) {
-        LinearProgressIndicator(progress = { fraction.coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
-    } else {
-        LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-    }
+private fun statusText(state: LinuxConsoleState): Int = when {
+    state.task != null -> R.string.dev_linux_busy
+    state.installed -> R.string.dev_linux_installed
+    else -> R.string.dev_linux_not_installed
 }
 
 @Composable

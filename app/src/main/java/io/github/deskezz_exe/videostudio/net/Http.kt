@@ -5,10 +5,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.io.FileOutputStream
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
+
+/** The server answered, but not with what was asked for. */
+class HttpStatusException(val code: Int, url: String) : IOException("HTTP $code for $url")
 
 /** Small HTTP client: fetches text and downloads files with progress and a checksum. */
 object Http {
@@ -32,7 +36,7 @@ object Http {
     suspend fun download(url: String, target: File, onProgress: (Long, Long) -> Unit): String =
         withContext(Dispatchers.IO) {
             val digest = MessageDigest.getInstance("SHA-256")
-            val partial = File(target.parentFile, target.name + ".part")
+            val partial = partialOf(target)
             open(url).use { connection ->
                 connection.readTimeout = DOWNLOAD_READ_TIMEOUT_MS
                 connection.requireOk()
@@ -58,6 +62,45 @@ object Http {
             digest.digest().joinToString("") { "%02x".format(it) }
         }
 
+    /**
+     * Downloads [url] into [target], continuing where an interrupted attempt stopped. The unfinished file
+     * stays next to [target] with the suffix `.part`. The caller checks the result: a resumed file may mix
+     * two versions if the server replaced it meanwhile.
+     */
+    suspend fun downloadResumable(url: String, target: File, size: Long, onProgress: (Long) -> Unit) =
+        withContext(Dispatchers.IO) {
+            val partial = partialOf(target)
+            if (partial.length() > size) partial.delete()
+            if (partial.length() < size) {
+                open(url).use { connection ->
+                    connection.readTimeout = READ_TIMEOUT_MS
+                    val start = partial.length()
+                    if (start > 0) connection.setRequestProperty("Range", "bytes=$start-")
+                    connection.requireOk()
+                    // A server that ignores the range sends the whole file again.
+                    val append = connection.responseCode == HttpURLConnection.HTTP_PARTIAL
+                    var received = if (append) start else 0L
+                    connection.inputStream.use { input ->
+                        FileOutputStream(partial, append).use { output ->
+                            val buffer = ByteArray(64 * 1024)
+                            while (true) {
+                                ensureActive()
+                                val read = input.read(buffer)
+                                if (read < 0) break
+                                output.write(buffer, 0, read)
+                                received += read
+                                onProgress(received)
+                            }
+                        }
+                    }
+                    if (received != size) throw IOException("Incomplete download: $received of $size")
+                }
+            }
+            if (!partial.renameTo(target)) throw IOException("Could not move the download into place")
+        }
+
+    fun partialOf(target: File) = File(target.parentFile, target.name + ".part")
+
     private fun open(url: String): HttpURLConnection =
         (URL(url).openConnection() as HttpURLConnection).apply {
             connectTimeout = CONNECT_TIMEOUT_MS
@@ -68,7 +111,7 @@ object Http {
 
     private fun HttpURLConnection.requireOk() {
         val code = responseCode
-        if (code !in 200..299) throw IOException("HTTP $code for $url")
+        if (code !in 200..299) throw HttpStatusException(code, url.toString())
     }
 
     private inline fun <T> HttpURLConnection.use(block: (HttpURLConnection) -> T): T =
